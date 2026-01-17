@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Equipment | AgroShare</title>
+  <link rel="stylesheet" href="/css/owner-css/add-equipment.css">
+</head>
+<body>
+
+<!-- HEADER / NAVBAR -->
+<header class="navbar">
+  <div class="logo">🌱 AgroShare</div>
+  <nav>
+    <a href="/owner/dashboard">Dashboard</a>
+    <a href="/add/equipment" class="active">Add Equipment</a>
+    <a href="/logout" class="logout">Logout</a>
+  </nav>
+</header>
+
+<!-- FORM CONTAINER -->
+<section class="form-wrapper">
+  <h2>Add New Equipment</h2>
+
+  <form method="POST" action="/add/equipment">
+
+    <input type="text" name="title" placeholder="Equipment Name" required>
+
+    <textarea name="description" placeholder="Equipment Description"></textarea>
+
+    <div class="row">
+      <input type="number" name="perHour" placeholder="Price per Hour (₹)" required>
+      <input type="number" name="perDay" placeholder="Price per Day (₹)">
+    </div>
+
+    <input type="text" name="city" placeholder="City" required>
+
+    <select name="equipmentType" required>
+      <option value="">Select Equipment Category</option>
+      <option value="Land Preparation">Land Preparation</option>
+      <option value="Sowing & Planting">Sowing & Planting</option>
+      <option value="Irrigation">Irrigation</option>
+      <option value="Harvesting">Harvesting</option>
+      <option value="Smart Equipment">Smart Equipment</option>
+    </select>
+
+    <input type="text" name="imageUrl" placeholder="Image URL">
+
+    <button type="submit">Add Equipment</button>
+
+  </form>
+</section>
+
+</body>
+</html>

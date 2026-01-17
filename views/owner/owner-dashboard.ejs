@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Owner Dashboard | AgroShare</title>
+  <link rel="stylesheet" href="/css/owner-css/owner-dashboard.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">🌱 AgroShare</div>
+  <nav>
+    <a href="/home">Home</a>
+    <a href="/owner/dashboard" class="active">Dashboard</a>
+    <a href="/add/equipment">Add Equipment</a>
+    <a href="/owner/bookings">Booking</a>
+   
+    <a href="/logout" class="logout">Logout</a>
+     <span class="user">👤 <%= user.name %></span>
+  </nav>
+</header>
+
+<!-- WELCOME -->
+<section class="welcome">
+  <div class="text">
+    <h2>Welcome, <%= user.name %> 👋</h2>
+    <p>Manage your equipment and track rentals easily</p>
+  </div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTczNDkBD6j93NXVQU4uMk7BvZ3hDB_-XyDAA&s" alt="Owner">
+</section>
+
+<!-- ACTION CARDS -->
+<section class="actions">
+
+  <div class="card">
+    <img src="https://cdn.vectorstock.com/i/1000v/33/14/construction-tools-equipment-vector-20523314.jpg">
+    <h3>Add Equipment</h3>
+    <p>List new farm machinery for rent</p>
+    <a href="/add/equipment">Add</a>
+  </div>
+
+  <div class="card">
+    <img src="https://cdn-icons-png.flaticon.com/512/1484/1484841.png">
+    <h3>My Equipment</h3>
+    <p>View and manage your listed equipment</p>
+    <a href="/owner/equipment">View</a>
+  </div>
+
+  <div class="card">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+    <h3>My Profile</h3>
+    <p>View owner details and verification status</p>
+    <a href="/owner/profile">Open</a>
+  </div>
+
+</section>
+
+</body>
+</html>

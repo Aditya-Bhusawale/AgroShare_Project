@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Receipt | AgroShare</title>
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/farmer-css/farmer-receipt.css"
+  
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="navbar">
+  <div class="logo">🌱 AgroShare</div>
+  <nav class="nav-links">
+    <a href="/home">Home</a>
+    <a href="/farmer/dashboard">Dashboard</a>
+    <a href="/farmer/equipment">Equipment</a>
+    <a href="/logout">Logout</a>
+  </nav>
+</header>
+
+<!-- RECEIPT -->
+<section class="receipt-wrapper">
+  <div class="receipt-card">
+
+    <span class="payment-status">PAID</span>
+
+    <div class="receipt-header">
+      <h2>🌱 AgroShare</h2>
+      <p>Equipment Booking Receipt</p>
+    </div>
+
+    <div class="receipt-info">
+      <p><b>Farmer</b> <span><%= booking.farmerId.name %></span></p>
+      <p><b>Equipment</b> <span><%= booking.equipmentId.title %></span></p>
+      <p><b>Total Hours</b> <span><%= booking.totalHours %></span></p>
+      <p><b>Payment Method</b> <span><%= booking.paymentMethod %></span></p>
+    </div>
+
+    <hr>
+
+    <div class="total">
+      Total Paid: ₹<%= booking.totalAmount %>
+    </div>
+
+    <div class="receipt-actions">
+      <button class="print-btn" onclick="window.print()">Download Receipt</button>
+      <a href="/farmer/dashboard" class="back-btn">Go to Dashboard</a>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

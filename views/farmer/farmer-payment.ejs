@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payment | AgroShare</title>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/farmer-css/farmer-payment.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="navbar">
+  <div class="logo">🌱 AgroShare</div>
+  <nav class="nav-links">
+    <a href="/home">Home</a>
+    <a href="/farmer/dashboard">Dashboard</a>
+    <a href="/farmer/equipment">Equipment</a>
+    <a href="/logout">Logout</a>
+  </nav>
+</header>
+
+<!-- PAYMENT -->
+<section class="payment-wrapper">
+  <div class="payment-card">
+
+    <h3>Booking Summary</h3>
+
+    <p><b>Total Hours</b> <span id="hours"></span></p>
+    <p><b>Price / Hour</b> ₹<span id="price"></span></p>
+    <p class="total"><b>Total Amount</b> ₹<span id="total"></span></p>
+
+    <button id="payBtn">Pay Securely with Razorpay</button>
+
+    <!-- FUTURE FEATURE PLACEHOLDER -->
+    <div class="coming-soon">✨ Invoice & EMI options coming soon</div>
+
+  </div>
+</section>
+
+<!-- Razorpay -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const hours = params.get("hours");
+  const price = params.get("price");
+  const total = params.get("total");
+
+  document.getElementById("hours").innerText = hours;
+  document.getElementById("price").innerText = price;
+  document.getElementById("total").innerText = total;
+
+  document.getElementById("payBtn").addEventListener("click", async () => {
+    const orderRes = await fetch("/create-razorpay-order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ amount: total })
+    });
+
+    const orderData = await orderRes.json();
+    if (!orderData.success) {
+      alert("Failed to create payment order");
+      return;
+    }
+
+    const options = {
+      key: "<%= razorpayKey %>",
+      amount: orderData.order.amount,
+      currency: "INR",
+      name: "AgroShare",
+      description: "Equipment Booking Payment",
+      order_id: orderData.order.id,
+
+      handler: async function (response) {
+        const bookingRes = await fetch("/confirm-booking", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            equipmentId: "<%= equipmentId %>",
+            ownerId: "<%= ownerId %>",
+            startTime: "<%= startTime %>",
+            endTime: "<%= endTime %>",
+            totalHours: hours,
+            pricePerHour: price,
+            totalAmount: total,
+            razorpayOrderId: response.razorpay_order_id,
+            razorpayPaymentId: response.razorpay_payment_id,
+            razorpaySignature: response.razorpay_signature
+          })
+        });
+
+        const result = await bookingRes.json();
+        if (result.success) {
+          window.location.href = `/farmer/receipt/${result.bookingId}`;
+        } else {
+          alert("Payment verification failed");
+        }
+      },
+      theme: { color: "#1a5d1a" }
+    };
+
+    new Razorpay(options).open();
+  });
+</script>
+
+</body>
+</html>

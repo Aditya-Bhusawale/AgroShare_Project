@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile | AgroShare</title>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/farmer-css/farmer-profile.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="profile-header">
+  <div class="logo">🌱 AgroShare</div>
+  <nav>
+    <a href="/farmer/dashboard">Dashboard</a>
+    <a href="/farmer/equipment">Equipment</a>
+    <a href="/logout">Logout</a>
+  </nav>
+</header>
+
+<!-- ================= PROFILE ================= -->
+<div class="profile-container">
+
+  <div class="profile-box">
+    <h2>👨‍🌾 Farmer Profile</h2>
+
+    <div class="profile-row">
+      <span>Name</span>
+      <span><%= user.name %></span>
+    </div>
+
+    <div class="profile-row">
+      <span>Email</span>
+      <span><%= user.email %></span>
+    </div>
+
+    <div class="profile-row">
+      <span>Role</span>
+      <span><%= user.role %></span>
+    </div>
+
+    <div class="profile-row">
+      <span>Location</span>
+      <span><%= user.city || "Not set" %></span>
+    </div>
+
+    <div class="profile-row">
+      <span>Primary Crop</span>
+      <span><%= user.crop || "Not set" %></span>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

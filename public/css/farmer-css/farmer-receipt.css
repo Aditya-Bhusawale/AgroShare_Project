@@ -1,0 +1,229 @@
+    /* =====================
+       GLOBAL RESET
+    ====================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: url("https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=1800&q=80")
+        no-repeat center / cover;
+      position: relative;
+      color: #2c2c2c;
+    }
+
+    /* BACKGROUND BLUR */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: -1;
+    }
+
+    /* =====================
+       HEADER
+    ====================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 14px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1a5d1a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      background: #1a5d1a;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(26, 93, 26, 0.35);
+    }
+
+    /* =====================
+       RECEIPT WRAPPER
+    ====================== */
+    .receipt-wrapper {
+      min-height: calc(100vh - 90px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 70px 20px;
+    }
+
+    .receipt-card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 28px;
+      padding: 42px;
+      box-shadow: 0 35px 90px rgba(0, 0, 0, 0.25);
+      position: relative;
+      animation: fadeUp 0.8s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* PAYMENT STATUS */
+    .payment-status {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      background: #2e7d32;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(46, 125, 50, 0.45);
+    }
+
+    /* HEADER */
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .receipt-header h2 {
+      font-size: 2rem;
+      color: #1a5d1a;
+    }
+
+    .receipt-header p {
+      color: #666;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    /* INFO */
+    .receipt-info p {
+      display: flex;
+      justify-content: space-between;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    .receipt-info b {
+      font-weight: 600;
+    }
+
+    hr {
+      margin: 22px 0;
+      border: none;
+      border-top: 1px dashed #ccc;
+    }
+
+    /* TOTAL */
+    .total {
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #e85d04;
+      margin-bottom: 28px;
+    }
+
+    /* ACTIONS */
+    .receipt-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .receipt-actions button,
+    .receipt-actions a {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .print-btn {
+      border: none;
+      background: linear-gradient(135deg, #1a5d1a, #2e7d32);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(26, 93, 26, 0.4);
+    }
+
+    .print-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 45px rgba(26, 93, 26, 0.6);
+    }
+
+    .back-btn {
+      border: 2px solid #1a5d1a;
+      color: #1a5d1a;
+      background: transparent;
+    }
+
+    .back-btn:hover {
+      background: #1a5d1a;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* PRINT MODE */
+    @media print {
+      body::before,
+      .navbar,
+      .receipt-actions {
+        display: none;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .receipt-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 520px) {
+      .receipt-card {
+        padding: 30px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }

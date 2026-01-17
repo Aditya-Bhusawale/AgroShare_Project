@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Equipment Bookings</title>
+  <link rel="stylesheet" href="/css/owner-css/owner-booking.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="owner-header">
+  <h2>🌾 AgroShare – Owner</h2>
+  <nav>
+    <a href="/owner/dashboard">Dashboard</a>
+    <a href="/logout" class="logout">Logout</a>
+  </nav>
+</header>
+
+<!-- PAGE TITLE -->
+<section class="page-title">
+  <h3>📋 My Equipment Bookings</h3>
+</section>
+
+<!-- BOOKINGS -->
+<section class="booking-wrapper">
+
+  <% if (bookings.length === 0) { %>
+    <p class="empty">No bookings yet</p>
+  <% } %>
+
+  <% bookings.forEach(b => { %>
+    <div class="booking-card">
+
+      <span class="paid">PAID</span>
+
+      <h4>🚜 <%= b.equipmentId.title %></h4>
+
+      <div class="row">
+        <p><b>Farmer:</b> <%= b.farmerId.name %></p>
+        <p><b>Phone:</b> <%= b.farmerId.phone %></p>
+      </div>
+
+      <hr>
+
+      <div class="row">
+        <p><b>From:</b> <%= new Date(b.startTime).toLocaleString() %></p>
+        <p><b>To:</b> <%= new Date(b.endTime).toLocaleString() %></p>
+      </div>
+
+      <div class="row">
+        <p><b>Total Hours:</b> <%= b.totalHours %></p>
+        <p class="amount">₹<%= b.totalAmount %></p>
+      </div>
+
+    </div>
+  <% }) %>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* BLUR BACKGROUND */
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAV3vFpHgv7FOGAKAZqZW5WUh98N9bNW6mEA&s");
+  background-size: cover;
+  background-position: center;
+}
+
+/* HEADER */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(27, 94, 32, 0.9);
+  backdrop-filter: blur(12px);
+  padding: 16px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+.navbar a:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.logout {
+  background: rgba(0,0,0,0.6);
+}
+
+/* WRAPPER */
+.booking-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+/* CARD */
+.booking-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 900px;
+  max-width: 100%;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+  animation: fadeUp 1s ease;
+}
+
+/* IMAGE */
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* FORM */
+.form-box {
+  background: rgba(255,255,255,0.95);
+  padding: 40px;
+}
+
+.form-box h3 {
+  font-size: 26px;
+  color: #2e7d32;
+  margin-bottom: 10px;
+}
+
+.equipment-name {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+.price {
+  font-weight: 600;
+  color: #1b5e20;
+  margin-bottom: 20px;
+}
+
+/* INPUTS */
+form label {
+  font-size: 13px;
+  color: #555;
+}
+
+form input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+form input:focus {
+  outline: none;
+  border-color: #4caf50;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .booking-card {
+    grid-template-columns: 1fr;
+  }
+
+  .image-box {
+    height: 220px;
+  }
+}
+

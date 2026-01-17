@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroShare | India's Rental Network</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;600;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/home.css">
+ 
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">🌾 <span id="brand-text">AgroShare</span></div>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="toggleTheme()" id="theme-icon">🌗</button>
+      <select class="lang-select" onchange="changeLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="hi">हिंदी (Hindi)</option>
+        <option value="mr">मराठी (Marathi)</option>
+      </select>
+      <a href="/login" class="login-btn">Login</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="slider-bg">
+      <div class="slide"></div><div class="slide"></div><div class="slide"></div>
+    </div>
+    <div class="hero-content">
+      <h1 id="hero-title">Cultivate Success,<br>Rent Smart.</h1>
+      <p id="hero-subtitle">India's largest community for verified farm equipment rentals.</p>
+    </div>
+  </header>
+
+  <section class="stack-section">
+    <div class="section-title" style=" color: white;">
+      <h2 id="cat-title" style="color: white;">Top Rented Categories</h2>
+      <p>Scroll down to explore our fleet</p>
+    </div>
+    
+    <div class="stack-container">
+      
+      <div class="stack-card">
+        <img src="https://media.istockphoto.com/id/180813060/photo/large-tractor-plowing-field.jpg?s=612x612&w=0&k=20&c=37hHR1-vRkglnz37IPQkw26T9VhWtUcl0KqtFwH5L9I=" class="stack-img" alt="Tractor">
+        <div class="stack-content">
+          <h3>Heavy Tractors</h3>
+          <p>Mahindra, John Deere & Sonalika available. Perfect for plowing hard soil.</p>
+          <a href="#" class="stack-btn">Rent @ ₹800/hr</a>
+        </div>
+      </div>
+
+      <div class="stack-card">
+        <img src="https://images.unsplash.com/photo-1628352081506-83c43123ed6d?w=800" class="stack-img" alt="Harvester">
+        <div class="stack-content">
+          <h3>Combine Harvesters</h3>
+          <p>Harvest Wheat & Paddy efficiently. Includes operator.</p>
+          <a href="#" class="stack-btn">Rent @ ₹1500/hr</a>
+        </div>
+      </div>
+
+      <div class="stack-card">
+        <img src="https://t4.ftcdn.net/jpg/09/30/45/71/360_F_930457194_oDUJwbkSJizjB8qsXEkZbsONv8S5fWiQ.jpg" class="stack-img" alt="Drone">
+        <div class="stack-content">
+          <h3>Agri-Drones</h3>
+          <p>Precision pesticide spraying. Save 30% on chemicals.</p>
+          <a href="#" class="stack-btn">Rent @ ₹500/acre</a>
+        </div>
+      </div>
+
+      <div class="stack-card">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/071/802/167/small/solar-water-pump-in-a-field-with-grass-and-trees-photo.jpeg" class="stack-img" alt="Pump">
+        <div class="stack-content">
+          <h3>Solar Pumps</h3>
+          <p>Eco-friendly irrigation solutions. No diesel required.</p>
+          <a href="#" class="stack-btn">Rent @ ₹200/day</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="blog-section">
+    <div class="section-title"><h2>Farming Insights</h2></div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <img src="https://media.istockphoto.com/id/898449496/photo/agriculture-drone-fly-to-sprayed-fertilizer-on-the-green-tea-fie.jpg?s=612x612&w=0&k=20&c=XB9L5U65qaNqs8k7KPKOiL6N_mj1d1JpKPJFcmMsrz0=" class="blog-img">
+        <div class="blog-info">
+          <span class="blog-date">OCT 12, 2025</span>
+          <h3>Why Drones are the Future of Indian Farming</h3>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=500" class="blog-img">
+        <div class="blog-info">
+          <span class="blog-date">SEP 28, 2025</span>
+          <h3>Government Subsidy on Rental Machinery</h3>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://media.istockphoto.com/id/146785820/photo/combine-harvesting-in-a-field-of-golden-wheat.jpg?s=612x612&w=0&k=20&c=hVYemGMpkPi83EHEC-Br-UlK9o7C4YWfVSCQGl_Dx78=" class="blog-img">
+        <div class="blog-info">
+          <span class="blog-date">AUG 15, 2025</span>
+          <h3>Best Time to Book Harvesters in Punjab</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="section-title"><h2 style=" color: white;">Frequently Asked Questions</h2></div>
+    <div class="faq-container">
+      <details>
+        <summary>How do I pay for the equipment?</summary>
+        <div class="faq-body">We accept UPI, Kisan Credit Card (KCC), and Cash on Delivery.</div>
+      </details>
+      <details>
+        <summary>Is the equipment insured?</summary>
+        <div class="faq-body">Yes, all rentals listed on AgroShare are covered by our basic equipment protection plan.</div>
+      </details>
+      <details>
+        <summary>Can I list my tractor?</summary>
+        <div class="faq-body">Absolutely! Go to the 'Partner' section and register your vehicle to earn passive income.</div>
+      </details>
+    </div>
+  </section>
+
+  <section class="partner-strip">
+    <p style="color:var(--text-muted); text-transform:uppercase; letter-spacing:2px;">Our Logistics Partners</p>
+    <div class="partner-logos">
+      <img src="https://play-lh.googleusercontent.com/IBEucCxrI7rTqwA29CVeoJzEKVfHI6M4mqK9uvK9kUWh-qe77B0dFpBKbry6Bw9tjA" height="35" alt="Delhivery">
+      <img src="https://yt3.googleusercontent.com/ytc/AIdro_mM76CkBM7GZd-LTtj1WFV7dZwjfHujg0iN28Ik9SAMwA=s900-c-k-c0x00ffffff-no-rj" height="35" alt="BlueDart">
+      <img src="https://i.pinimg.com/736x/17/38/ff/1738ff204f7eaaf912742070a0871f8e.jpg" height="35" alt="Mahindra">
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div>
+        <h4>AgroShare 🇮🇳</h4>
+        <p>Connecting Bharat's farmers.</p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <p><a href="#">Blog</a></p>
+        <p><a href="#">Careers</a></p>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <p><a href="#">Terms</a></p>
+        <p><a href="#">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // THEME TOGGLE
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      html.setAttribute('data-theme', current === 'light' ? 'dark' : 'light');
+    }
+
+    // MULTILINGUAL
+    const translations = {
+      en: { title: "Cultivate Success,<br>Rent Smart.", sub: "India's largest community for verified farm equipment rentals.", cat: "Top Rented Categories" },
+      hi: { title: "सफलता की खेती,<br>किराए पर समझदारी।", sub: "सत्यापित कृषि उपकरणों के किराए के लिए भारत का सबसे बड़ा समुदाय।", cat: "शीर्ष श्रेणियाँ" },
+      mr: { title: "यशाची शेती,<br>स्मार्ट भाडेतत्वावर.", sub: "सत्यापित कृषी उपकरणांच्या भाड्यासाठी भारताचा सर्वात मोठा समुदाय.", cat: "शीर्ष श्रेणी" }
+    };
+
+    function changeLanguage(lang) {
+      document.getElementById('hero-title').innerHTML = translations[lang].title;
+      document.getElementById('hero-subtitle').innerText = translations[lang].sub;
+      document.getElementById('cat-title').innerText = translations[lang].cat;
+    }
+  </script>
+
+</body>
+</html>

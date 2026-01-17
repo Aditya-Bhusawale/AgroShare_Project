@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Farmer Dashboard | AgroShare</title>
+  <link rel="stylesheet" href="/css/farmer-css/farmer-dashboard.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">🌱 AgroShare</div>
+    <nav>
+      <a href="/home">Home</a>
+      <a href="/farmer/dashboard" class="active">Dashboard</a>
+      <a href="/farmer/equipment">Browse Equipment</a>
+      <a href="https://chatbot-8k2lkpxfpcayxa6cnuagdw.streamlit.app/">ChatBot</a>
+      
+      <a href="/logout" class="logout">Logout</a>
+      <span class="user">👤 <%= user.name %></span>
+    </nav>
+  </header>
+
+  <!-- HERO / WELCOME -->
+  <section class="welcome">
+    <div class="welcome-text">
+      <h2>Welcome, <%= user.name %> 👋</h2>
+      <p>Rent modern farm equipment and boost your productivity</p>
+    </div>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp5QtpygvxH-k_Bc_w7s1P-x0d_GaUNq7-ag&s" alt="Farmer">
+  </section>
+
+  <!-- QUICK ACTIONS -->
+  <section class="actions">
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRIR4wQXfidLtrZ7U5NUbakymmn91q_q8aVA&s">
+      <h3>Browse Equipment</h3>
+      <p>Find tractors & tools near you</p>
+      <a href="/farmer/equipment">Explore</a>
+    </div>
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJhx2NlUfWOcIaObvna58CBCPmsYuYoSXJgQ&s">
+      <h3>My Bookings</h3>
+      <p>View current & past bookings</p>
+      <a href="/farmer/bookings">View</a>
+    </div>
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp9vStqSihsr6B06CedVzpcB6YgBsJY2T1BA&s">
+      <h3>My Profile</h3>
+      <p>Manage your personal details</p>
+      <a href="/farmer/profile">Open</a>
+    </div>
+
+  </section>
+
+</body>
+</html>

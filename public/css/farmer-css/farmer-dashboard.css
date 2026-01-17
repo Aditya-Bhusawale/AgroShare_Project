@@ -1,0 +1,241 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* =========================
+   BACKGROUND IMAGE + BLUR
+========================= */
+body {
+  min-height: 100vh;
+  background: url("https://images.unsplash.com/photo-1592982537447-7440770cbfc9") no-repeat center center/cover;
+  position: relative;
+}
+
+/* Blur overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: -1;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+/* =========================
+   NAVBAR – CLEAN & PREMIUM
+========================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background: linear-gradient(
+    135deg,
+    rgba(27, 94, 32, 0.95),
+    rgba(46, 125, 50, 0.9)
+  );
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  padding: 14px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* LOGO */
+.logo {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* NAV LINKS */
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.navbar nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+
+  padding: 8px 14px;
+  border-radius: 10px;
+
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* HOVER */
+.navbar nav a:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+/* ACTIVE PAGE */
+.navbar nav a.active {
+  background: rgba(255, 255, 255, 0.25);
+  font-weight: 600;
+}
+
+/* USER NAME */
+.navbar .user {
+  margin-left: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+
+  background: rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+  font-weight: 500;
+
+  color: #ffffff;
+}
+
+/* LOGOUT BUTTON */
+.logout {
+  background: rgba(0, 0, 0, 0.65);
+  padding: 8px 14px;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.logout:hover {
+  background: rgba(0, 0, 0, 0.85);
+  transform: translateY(-1px);
+}
+
+
+/* =========================
+   HERO / WELCOME
+========================= */
+.welcome {
+  margin: 30px;
+  padding: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.8s ease;
+}
+
+.welcome-text h2 {
+  font-size: 28px;
+  color: #1b5e20;
+}
+
+.welcome-text p {
+  margin-top: 8px;
+  font-size: 16px;
+  color: #333;
+}
+
+.welcome img {
+  width: 260px;
+  border-radius: 15px;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* =========================
+   ACTION CARDS
+========================= */
+.actions {
+  padding: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(15px);
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 25px 40px rgba(0,0,0,0.25);
+}
+
+.card img {
+  width: 70px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: #2e7d32;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.card a {
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .welcome {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .welcome img {
+    margin-top: 20px;
+  }
+}

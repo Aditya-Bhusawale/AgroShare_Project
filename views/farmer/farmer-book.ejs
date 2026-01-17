@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Equipment | AgroShare</title>
+  <link rel="stylesheet" href="/css/farmer-css/farmer-book.css">
+</head>
+<body>
+
+<header class="navbar">
+  <h2>🌱 AgroShare</h2>
+  <nav>
+    <a href="/farmer/equipment">Back</a>
+    <a href="/logout" class="logout">Logout</a>
+  </nav>
+</header>
+
+<section class="booking-wrapper">
+  <div class="booking-card">
+
+    <div class="image-box">
+      <img src="<%= equipment.image?.url || 'https://via.placeholder.com/400' %>">
+    </div>
+
+    <div class="form-box">
+      <h3>Book Equipment</h3>
+
+      <p class="equipment-name">🚜 <%= equipment.title %></p>
+      <p class="price">₹<%= equipment.pricing.perHour %> / hour</p>
+
+      <form id="bookingForm">
+        <label>Start Date</label>
+        <input type="date" id="startDate" required>
+
+        <label>Start Time</label>
+        <input type="time" id="startTime" required>
+
+        <label>End Date</label>
+        <input type="date" id="endDate" required>
+
+        <label>End Time</label>
+        <input type="time" id="endTime" required>
+
+        <button type="submit">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const price = <%= equipment.pricing.perHour %>;
+  const equipmentId = "<%= equipment._id %>";
+  const ownerId = "<%= equipment.owner %>";
+
+  const start = new Date(
+    startDate.value + " " + startTime.value
+  );
+  const end = new Date(
+    endDate.value + " " + endTime.value
+  );
+
+  if (end <= start) {
+    alert("End must be after start");
+    return;
+  }
+
+  const hours = Math.ceil((end - start) / (1000 * 60 * 60));
+  const total = hours * price;
+
+  window.location.href =
+    `/farmer/payment?equipmentId=${equipmentId}&ownerId=${ownerId}` +
+    `&start=${start.toISOString()}&end=${end.toISOString()}` +
+    `&hours=${hours}&price=${price}&total=${total}`;
+});
+</script>
+
+</body>
+</html>

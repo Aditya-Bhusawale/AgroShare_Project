@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Equipment List | AgroShare</title>
+  <link rel="stylesheet" href="/css/farmer-css/farmer-equipment.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="nav-left">
+    <h2>🌱 AgroShare</h2>
+  </div>
+
+  <nav class="nav-links">
+    <a href="/farmer/dashboard">Dashboard</a>
+    <a href="/farmer/equipment" class="active">Equipment</a>
+    <a href="/logout" class="logout">Logout</a>
+  </nav>
+</header>
+
+<!-- ================= MAIN ================= -->
+<div class="container">
+
+  <h3>
+    Available Equipment
+    <% if (typeof city !== "undefined") { %>
+      in <%= city %>
+    <% } %>
+  </h3>
+
+  <!-- SORT BAR -->
+  <div class="sort-bar">
+  <span>Sort by:</span>
+  <select id="sortSelect">
+    <option value="likes-desc">Likes: High → Low</option>
+    <option value="likes-asc">Likes: Low → High</option>
+    <option value="price">Price: Low → High</option>
+  </select>
+</div>
+
+  <!-- EQUIPMENT GRID -->
+  <div class="equipment-grid">
+
+    <% if (!equipment || equipment.length === 0) { %>
+      <p>No equipment available.</p>
+    <% } %>
+
+    <% equipment.forEach(item => { %>
+      <div 
+        class="card"
+        data-likes="<%= item.likes || 0 %>"
+        data-price="<%= item.pricing.perHour %>"
+      >
+
+        <!-- IMAGE -->
+        <div class="img-box">
+          <img 
+            src="<%= item.image?.url || 'https://images.unsplash.com/photo-1598514982205-fc8d0d8f0f6d' %>"
+            alt="Equipment"
+          >
+        </div>
+
+        <!-- CONTENT -->
+        <div class="card-content">
+          <h4><%= item.title %></h4>
+
+          <p>Type: <%= item.equipmentType %></p>
+          <p>Price/hour: ₹<%= item.pricing.perHour %></p>
+          <p>Location: <%= item.location.city %></p>
+
+          <!-- ACTIONS -->
+          <div class="card-actions">
+
+            <!-- LIKE -->
+            <div class="like-section">
+              <button
+                class="like-btn <%= item.likedBy && user && item.likedBy.includes(user.id) ? 'liked' : '' %>"
+                onclick="toggleLike('<%= item._id %>', this)"
+                title="Like this equipment"
+              >
+                ❤️
+              </button>
+
+              <span class="like-count">
+                <%= item.likes || 0 %> Likes
+              </span>
+            </div>
+
+            <!-- BOOK -->
+            <a href="/farmer/book/<%= item._id %>" class="book-btn">
+              Book Now
+            </a>
+
+          </div>
+        </div>
+      </div>
+    <% }) %>
+
+  </div>
+</div>
+
+<!-- ================= JS ================= -->
+<script>
+  const sortSelect = document.getElementById("sortSelect");
+  const grid = document.querySelector(".equipment-grid");
+
+  sortSelect.addEventListener("change", () => {
+    const cards = Array.from(document.querySelectorAll(".card"));
+    const value = sortSelect.value;
+
+    if (value === "likes-desc") {
+      // HIGH → LOW
+      cards.sort((a, b) =>
+        Number(b.dataset.likes) - Number(a.dataset.likes)
+      );
+    }
+
+    if (value === "likes-asc") {
+      // LOW → HIGH
+      cards.sort((a, b) =>
+        Number(a.dataset.likes) - Number(b.dataset.likes)
+      );
+    }
+
+    if (value === "price") {
+      cards.sort((a, b) =>
+        Number(a.dataset.price) - Number(b.dataset.price)
+      );
+    }
+
+    // Re-append cards in sorted order
+    cards.forEach(card => grid.appendChild(card));
+  });
+
+  /* LIKE BUTTON */
+  async function toggleLike(equipmentId, btn) {
+    const res = await fetch(`/equipment/${equipmentId}/like`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" }
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+      btn.classList.toggle("liked");
+      btn.nextElementSibling.innerText = `${data.likes} Likes`;
+
+      // IMPORTANT: update dataset so sorting works correctly
+      btn.closest(".card").dataset.likes = data.likes;
+    }
+  }
+</script>
+
+</body>
+</html>

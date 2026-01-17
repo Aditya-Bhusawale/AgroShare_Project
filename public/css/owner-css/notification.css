@@ -1,0 +1,39 @@
+body {
+  font-family: Poppins, sans-serif;
+  background: #f4f6f8;
+}
+
+.navbar {
+  background: #2e7d32;
+  padding: 15px 40px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+}
+
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+}
+
+.notification-card {
+  background: white;
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.notification-card.unread {
+  border-left: 5px solid #2e7d32;
+}
+
+.notification-card small {
+  color: gray;
+}

@@ -1,0 +1,162 @@
+/* =========================
+   GLOBAL THEME
+========================= */
+:root {
+  --primary: #e85d04;
+  --secondary: #1a5d1a;
+  --text-dark: #2d2d2d;
+  --text-light: #666;
+  --border: #e0e0e0;
+  --card-bg: rgba(255, 255, 255, 0.93);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text-dark);
+}
+
+/* =========================
+   HEADER
+========================= */
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 4%;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.profile-header nav {
+  display: flex;
+  gap: 26px;
+}
+
+.profile-header nav a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #333;
+  position: relative;
+}
+
+.profile-header nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.profile-header nav a:hover::after {
+  width: 100%;
+}
+
+/* =========================
+   PROFILE LAYOUT
+========================= */
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 70px 20px;
+}
+
+/* =========================
+   PROFILE CARD
+========================= */
+.profile-box {
+  width: 78%;
+  max-width: 950px;
+  background: var(--card-bg);
+  border-radius: 22px;
+  padding: 45px 50px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.25);
+  border: 1px solid var(--border);
+}
+
+.profile-box h2 {
+  text-align: center;
+  font-size: 2.1rem;
+  color: var(--secondary);
+  margin-bottom: 35px;
+}
+
+/* =========================
+   PROFILE ROWS
+========================= */
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s ease, padding-left 0.3s ease;
+}
+
+.profile-row:last-child {
+  border-bottom: none;
+}
+
+.profile-row:hover {
+  background: rgba(232, 93, 4, 0.07);
+  padding-left: 12px;
+  border-radius: 8px;
+}
+
+.profile-row span:first-child {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.profile-row span:last-child {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #222;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .profile-box {
+    width: 90%;
+    padding: 35px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .profile-box h2 {
+    font-size: 1.7rem;
+  }
+}

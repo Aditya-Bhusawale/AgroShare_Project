@@ -1,0 +1,419 @@
+/* ===============================
+   1. FONTS & VARIABLES
+================================ */
+@import url('https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;600;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Indian Agritech Palette */
+  --primary: #E85D04;        /* Marigold Saffron */
+  --secondary: #1A5D1A;      /* Monsoon Green */
+  --bg-cream: #FFFBF5;       /* Warm Paper Background */
+  --text-dark: #2D2424;      /* Deep Coffee */
+  --text-gray: #5C5C5C;
+  --glass: rgba(255, 255, 255, 0.85);
+  --shadow-color: rgba(232, 93, 4, 0.15); /* Orange-tinted shadow */
+  --border-radius: 20px;
+  --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ===============================
+   2. GLOBAL RESET
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', 'Mukta', sans-serif; /* Poppins for headings, Mukta for body/Indian context */
+  min-height: 100vh;
+  background: 
+    linear-gradient(to bottom, rgba(255, 251, 245, 0.85), rgba(255, 251, 245, 0.95)),
+    url("https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=1800&q=80");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   3. NAVBAR (Glassmorphism)
+================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 6%;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--secondary);
+  font-family: 'Mukta', sans-serif;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  position: relative;
+  transition: color 0.3s;
+}
+
+.navbar nav a.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Sliding Underline Effect */
+.navbar nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: var(--primary);
+  transition: var(--transition);
+  border-radius: 2px;
+}
+
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+.user {
+  font-weight: 600;
+  color: var(--secondary);
+  padding: 8px 16px;
+  background: rgba(26, 93, 26, 0.1);
+  border-radius: 30px;
+}
+
+.logout {
+  color: #b00020;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.2s;
+}
+
+.logout:hover {
+  transform: translateX(3px);
+}
+
+/* ===============================
+   4. FLOATING BACKGROUND ICONS
+================================ */
+.float {
+  position: fixed;
+  font-size: 3rem;
+  opacity: 0.08; /* Subtler opacity */
+  animation: float 10s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tool1 { top: 15%; left: 5%; animation-delay: 0s; }
+.tool2 { top: 55%; right: 5%; animation-delay: 3s; }
+.tool3 { bottom: 10%; left: 35%; animation-delay: 6s; }
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(5deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* ===============================
+   5. WELCOME SECTION
+================================ */
+.welcome {
+  width: 90%;
+  max-width: 1200px;
+  margin: 60px auto 40px;
+  padding: 50px 60px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 20px 60px var(--shadow-color);
+  border: 1px solid rgba(255,255,255,0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle decorative circle behind text */
+.welcome::before {
+  content: '';
+  position: absolute;
+  top: -50px; left: -50px;
+  width: 200px; height: 200px;
+  background: rgba(232, 93, 4, 0.05);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.welcome-text {
+  position: relative; 
+  z-index: 1;
+}
+
+.welcome h2 {
+  font-size: 2.6rem;
+  font-family: 'Mukta', sans-serif;
+  color: var(--secondary);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  font-size: 1.1rem;
+  color: var(--text-gray);
+}
+
+.welcome img {
+  width: 180px;
+  /* Add a soft drop shadow to the illustration */
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+  transition: transform 0.4s;
+}
+
+.welcome:hover img {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+/* ===============================
+   6. STATS STRIP
+================================ */
+.stats {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+}
+
+.stat-box {
+  background: #ffffff;
+  border-radius: var(--border-radius);
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.stat-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px var(--shadow-color);
+  border-color: rgba(232, 93, 4, 0.2);
+}
+
+.stat-box h3 {
+  font-size: 2.5rem;
+  color: var(--primary);
+  font-family: 'Mukta', sans-serif;
+  font-weight: 700;
+}
+
+.stat-box p {
+  margin-top: 5px;
+  color: var(--text-gray);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+/* ===============================
+   7. ACTION CARDS
+================================ */
+.actions {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto 80px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: var(--border-radius);
+  padding: 45px 35px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+/* Gradient Strip on top */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 6px;
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+  transition: height 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 30px 60px var(--shadow-color);
+}
+
+.card:hover::before {
+  height: 8px; /* Slightly thicker on hover */
+}
+
+.card img {
+  width: 80px;
+  margin-bottom: 25px;
+  opacity: 0.9;
+}
+
+.card h3 {
+  font-size: 1.6rem;
+  color: var(--text-dark);
+  font-family: 'Mukta', sans-serif;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: var(--text-gray);
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.card a {
+  display: inline-block;
+  padding: 14px 35px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 20px rgba(232, 93, 4, 0.3);
+  transition: var(--transition);
+}
+
+.card a:hover {
+  background: var(--secondary);
+  box-shadow: 0 10px 20px rgba(26, 93, 26, 0.3);
+  transform: scale(1.05);
+}
+
+/* ===============================
+   8. INFO SECTION
+================================ */
+.info-section {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto 80px;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  padding: 60px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+  border-left: 5px solid var(--primary); /* Left accent border */
+}
+
+.info-section h2 {
+  font-size: 2.2rem;
+  color: var(--secondary);
+  margin-bottom: 20px;
+  font-family: 'Mukta', sans-serif;
+}
+
+.info-section p {
+  font-size: 1.05rem;
+  color: var(--text-gray);
+  line-height: 1.8;
+}
+
+/* ===============================
+   9. FOOTER
+================================ */
+.footer {
+  margin-top: 60px;
+  padding: 40px;
+  text-align: center;
+  background: #222; /* Dark footer for contrast */
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.footer p span {
+  color: var(--primary);
+}
+
+/* ===============================
+   10. RESPONSIVE MEDIA QUERIES
+================================ */
+@media (max-width: 768px) {
+  .welcome {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+    padding: 40px 30px;
+  }
+  
+  .welcome::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .welcome img {
+    width: 140px;
+  }
+  
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .navbar nav {
+    gap: 20px;
+    font-size: 0.9rem;
+  }
+  
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .info-section {
+    padding: 30px;
+  }
+}

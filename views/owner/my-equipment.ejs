@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Equipment | AgroShare</title>
+  <link rel="stylesheet" href="/css/owner-css/my-equipment.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">🌱 AgroShare</div>
+  <nav>
+    <a href="/owner/dashboard">Dashboard</a>
+    <a href="/owner/equipment" class="active">My Equipment</a>
+    <a href="/add/equipment">Add Equipment</a>
+    <a href="/logout" class="logout">Logout</a>
+  </nav>
+</header>
+
+<!-- PAGE TITLE -->
+<section class="page-title">
+  <h2>My Equipment</h2>
+  <p>Manage your listed farm machinery</p>
+</section>
+
+<!-- EQUIPMENT LIST -->
+<section class="equipment-container">
+
+  <% if (equipment.length === 0) { %>
+    <p class="empty">You have not added any equipment yet.</p>
+  <% } %>
+
+  <% equipment.forEach(item => { %>
+    <div class="equipment-card">
+
+      <img 
+        src="<%= item.image?.url || 'https://via.placeholder.com/300' %>" 
+        alt="Equipment Image"
+      >
+
+      <div class="card-body">
+        <h3><%= item.title %></h3>
+
+        <p class="category">
+          Category: <%= item.equipmentType %>
+        </p>
+
+        <p class="price">
+          ₹<%= item.pricing.perHour %> / hour
+        </p>
+
+        <p class="location">
+          📍 <%= item.location.city %>
+        </p>
+
+        <p class="status <%= item.status %>">
+          Status: <%= item.status %>
+        </p>
+
+        <div class="actions">
+          <a href="/owner/equipment/<%= item._id %>/edit" class="edit">Edit</a>
+
+          <form method="POST" action="/owner/equipment/<%= item._id %>?_method=DELETE">
+            <button class="delete">Delete</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+
+</section>
+
+</body>
+</html>

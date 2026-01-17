@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Notifications | AgroShare</title>
+  <link rel="stylesheet" href="/css/owner-css/notification.css">
+</head>
+<body>
+
+<header class="navbar">
+  <h2>🌱 AgroShare</h2>
+  <nav>
+    <a href="/owner/dashboard">Dashboard</a>
+    <a href="/logout">Logout</a>
+  </nav>
+</header>
+
+<div class="container">
+ <h2>🔔 Notifications</h2>
+ 
+<% notifications.forEach(n => { %>
+  <div class="notification-card">
+    <p>
+      <strong><%= n.details.farmerName %></strong>
+      booked
+      <strong><%= n.details.equipmentName %></strong>
+    </p>
+
+    <p>From: <%= n.details.startTime %></p>
+    <p>To: <%= n.details.endTime %></p>
+    <p>Amount: ₹<%= n.details.totalAmount %></p>
+  </div>
+<% }) %>
+
+
+
+</div>
+
+</body>
+</html>

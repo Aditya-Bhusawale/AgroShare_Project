@@ -1,0 +1,159 @@
+:root {
+  --primary: #E85D04;
+  --secondary: #1A5D1A;
+  --bg: #FFFBF5;
+  --glass: rgba(255,255,255,0.9);
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', 'Mukta', sans-serif;
+  height: 100vh;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* BACKGROUND IMAGE (STATIC, NO ANIMATION) */
+.bg-image {
+  position: fixed;
+  inset: 0;
+  background: url("https://images.unsplash.com/photo-1605000797499-95a51c5269ae?q=80&w=1920")
+    center/cover no-repeat;
+  filter: blur(8px) brightness(0.8);
+  z-index: -1;
+}
+
+/* HEADER (REDUCED SIZE) */
+.login-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 10px 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #ddd;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.page-name {
+  margin-left: 10px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.header-nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #444;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.header-nav a:hover {
+  color: var(--primary);
+}
+
+/* REMOVE FLOATING ICONS */
+.floating {
+  display: none;
+}
+
+/* LOGIN CARD */
+.login-container {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  padding: 36px;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+.login-container h2 {
+  font-size: 1.8rem;
+  color: var(--secondary);
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  margin-bottom: 22px;
+  color: #555;
+}
+
+/* FORM */
+form input,
+form select {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+}
+
+form input:focus,
+form select:focus {
+  outline: none;
+  border-color: var(--secondary);
+}
+
+/* BUTTON (NO ANIMATION) */
+form button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 28px;
+  border: none;
+  background: linear-gradient(135deg, var(--primary), #f4a261);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+form button:hover {
+  opacity: 0.9;
+}
+
+/* REGISTER LINK */
+.register-link {
+  margin-top: 16px;
+  font-size: 0.85rem;
+}
+
+.register-link a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+  .login-container {
+    width: 90%;
+    padding: 28px;
+  }
+
+  .header-nav {
+    display: none;
+  }
+}
